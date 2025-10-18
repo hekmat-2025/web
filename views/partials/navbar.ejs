@@ -1,8 +1,13 @@
-<nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">AfgCamp</a>
+<nav class="navbar sticky-top navbar-expand-lg navbar-dark shadow-lg" style="background: linear-gradient(90deg, #043927, #0a6847);">
+  <div class="container-fluid px-4">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-light" href="/" style="letter-spacing: 1px;">
+      Campify
+    </a>
+
+    <!-- Toggler for Mobile -->
     <button
-      class="navbar-toggler"
+      class="navbar-toggler border-0"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#navbarNav"
@@ -12,20 +17,35 @@
     >
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse"  id="navbarNav">
-    <div class="navbar-nav">
-      <a class="nav-link" href="/">Home</a>
-      <a class="nav-link" href="/campgrounds">Campgrounds</a>
-      <a class="nav-link" href="/campgrounds/new">New Campgroundse</a>
-    </div>
-    <div class="navbar-nav ml-auto">
-      <%if(!currentUser) { %>
-      <a class="nav-link" href="/login">Login</a>
-      <a class="nav-link" href="/register">Register</a>
-      <% }else { %>
-      <a class="nav-link" href="/logout">Logout</a>
-      <% } %>
-    </div>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+      <div class="navbar-nav">
+        <a class="nav-link px-3" href="/"> Home</a>
+        <a class="nav-link px-3" href="/campgrounds"> Campgrounds</a>
+        <a class="nav-link px-3" href="/campgrounds/new"> New Campground</a>
+      </div>
+
+      <div class="navbar-nav">
+        <% if (!currentUser) { %>
+          <a class="nav-link px-3" href="/login"> Login</a>
+          <a class="nav-link px-3" href="/register"> Register</a>
+        <% } else { %>
+          <a class="nav-link px-3" href="/logout"> Logout</a>
+        <% } %>
+      </div>
     </div>
   </div>
 </nav>
+
+<style>
+  .navbar-nav .nav-link {
+    color: #e6fff5 !important;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+  }
+  .navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff !important;
+  }
+</style>

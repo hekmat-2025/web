@@ -2,18 +2,21 @@ const mongoose = require("mongoose");
 const Review = require("./review");
 const Schema = mongoose.Schema;
 
+
+const ImageSchema = new Schema({
+  url: String,      
+  filename: String, 
+});
+
 const CampgroundSchema = new Schema({
   title: String,
-  images: [{
-    url:String,
-    filename:String
-  }],
+  images: [ImageSchema],
   price: Number,
   description: String,
   location: String,
-  author:{
+  author: {
     type: Schema.Types.ObjectId,
-    ref: 'User'
+    ref: "User",
   },
   reviews: [
     {
@@ -23,12 +26,11 @@ const CampgroundSchema = new Schema({
   ],
 });
 
-CampgroundSchema.post("findOneAndDelete", async function (boc) {
-  if (boc) {
-    await Review.removeListener({
-      _id: {
-        $in: document.reviews,
-      },
+
+CampgroundSchema.post("findOneAndDelete", async function (doc) {
+  if (doc) {
+    await Review.deleteMany({
+      _id: { $in: doc.reviews },
     });
   }
 });

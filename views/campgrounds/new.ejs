@@ -1,70 +1,92 @@
 <% layout('layouts/boilerplate') %>
 
-<div class="row">
-  <h1 class="text-center">New Campgrounds</h1>
-  <div class="col-6 offset-3">
-    <form action="/campgrounds" method="POST" novalidate class="validated-form" enctype="multipart/form-data">
-      <div class="mb-3">
-        <label class="form-label" for="title">Title</label>
-        <input
-          class="form-control"
-          type="text"
-          id="title"
-          name="campground[title]"
-          required
-        />
-      </div>
-      <div class="mb-3">
-        <label class="form-label" for="location">Location</label>
-        <input
-          class="form-control"
-          type="text"
-          id="location"
-          name="campground[Location]"
-          required
-        />
-      </div>
-          <input type="file" name="image" id="image" multiple>
-      <!-- <div class="mb-3">
-        <label class="form-label" for="image">Image Url</label>
-        <input
-          class="form-control"
-          type="text"
-          id="image"
-          name="campground[image]"
-          required
-        />
-      </div> -->
+<!-- Hero Section -->
+<header class="hero-section text-center text-white d-flex flex-column justify-content-center align-items-center">
+  <div class="overlay"></div>
+  <h1 class="display-4 fw-bold">🏕️ Create a New Campground</h1>
+  <p class="lead">Share your favorite camping spots with the world</p>
+</header>
 
-      <div mb-3>
-        <label class="form-label" for="price">Price</label>
-        <div class="input-group">
-          <span class="input-group-text">$</span>
-          <input
-            type="number"
-            id="price"
-            class="form-control"
-            name="campground[price]"
-            required
-          />
-          <span class="input-group-text">0</span>
+<!-- Main Form Section -->
+<div class="container mt-5 mb-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-5">
+      <form action="/campgrounds" method="POST" enctype="multipart/form-data" class="validated-form" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="title" class="form-label fw-semibold">Camp Title</label>
+            <input type="text" id="title" name="campground[title]" class="form-control rounded-3 shadow-sm" placeholder="Enter camp name" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="location" class="form-label fw-semibold">Location</label>
+            <input type="text" id="location" name="campground[Location]" class="form-control rounded-3 shadow-sm" placeholder="e.g. Yosemite National Park" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="price" class="form-label fw-semibold">Price per Night</label>
+            <div class="input-group shadow-sm">
+              <span class="input-group-text">$</span>
+              <input type="number" id="price" name="campground[price]" class="form-control" required>
+              <span class="input-group-text">/night</span>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="image" class="form-label fw-semibold">Upload Images</label>
+            <input type="file" id="image" name="image" class="form-control shadow-sm" multiple>
+          </div>
+
+          <div class="col-12">
+            <label for="description" class="form-label fw-semibold">Description</label>
+            <textarea id="description" name="campground[description]" rows="4" class="form-control rounded-3 shadow-sm" placeholder="Describe your camp..." required></textarea>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-success px-5 py-2 rounded-4 shadow-sm">Add Campground</button>
+            <a href="/campgrounds" class="btn btn-outline-secondary px-4 py-2 rounded-4 ms-2">Back to All</a>
+          </div>
         </div>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label" for="description">Description</label>
-        <input
-          class="form-control"
-          type="text"
-          id="description"
-          name="campground[description]"
-          required
-        />
-      </div>
-      <div class="mb-3">
-        <button class="btn btn-success">Add Campgrounds</button>
-      </div>
-    </form>
-    <a href="/campgrounds">All Campgrounds</a>
+      </form>
+    </div>
   </div>
 </div>
+
+<!-- Styles -->
+<style>
+  body {
+    background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .hero-section {
+    position: relative;
+    height: 45vh;
+    background: url('https://images.unsplash.com/photo-1502920514313-52581002a659?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  }
+
+  .hero-section .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-section h1,
+  .hero-section p {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background-color: #ffffffd9;
+  }
+
+  .form-control:focus {
+    border-color: #43a047;
+    box-shadow: 0 0 0 0.2rem rgba(67, 160, 71, 0.25);
+  }
+
+  button.btn-success:hover {
+    background-color: #2e7d32;
+  }
+</style>

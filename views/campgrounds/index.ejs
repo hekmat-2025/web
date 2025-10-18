@@ -1,28 +1,42 @@
 <% layout('layouts/boilerplate') %>
-<h1>All Campgrounds</h1>
-<div>
-  <a href="/campgrounds">All Campgrounds</a>
-</div>
 
-<% for (let campground of campgrounds){%>
+<!-- Hero Header Section -->
+<section class="hero-section text-white text-center d-flex align-items-center justify-content-center"
+  style="background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat; height: 60vh;">
+  <div class="bg-dark bg-opacity-50 p-5 rounded-4">
+    <h1 class="fw-bold display-4">Explore the Great Outdoors</h1>
+    <p class="lead">Find your perfect camping spot among nature's beauty 🌲🔥</p>
+    <a href="/campgrounds/new" class="btn btn-success btn-lg shadow-lg mt-3">+ Add New Campground</a>
+  </div>
+</section>
 
-<div class="card" mb-3>
-  <div class="row">
-    <div class="col-md-4">
-      <img class="img-fluid" alt="" src="<%= campground.image %>" />
-    </div>
-    <div class="col-md-8">
-      <div class="card-body">
-        <h5 class="card-title"><%= campground.title %></h5>
-        <p class="card-text"><%= campground.description %></p>
-        <p class="card-text">
-          <small class="text-muted"><%= campground.location %></small>
-        </p>
-        <a class="btn btn-primary" href="/campgrounds/<%= campground._id %>"
-          >View <%= campground.title %></a
-        >
+<!-- Campgrounds List -->
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-semibold">All Campgrounds</h2>
+
+  <div class="row g-4">
+    <% for (let campground of campgrounds){ %>
+      <div class="col-md-4">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden hover-card">
+          <img src="<%= campground.images[0]?.url || '/default.jpg' %>" class="card-img-top" alt="<%= campground.title %>" style="height: 220px; object-fit: cover;">
+          <div class="card-body">
+            <h5 class="card-title fw-bold"><%= campground.title %></h5>
+            <p class="card-text text-muted small mb-2"><%= campground.location %></p>
+            <p class="card-text" style="height: 60px; overflow: hidden; text-overflow: ellipsis;"><%= campground.description %></p>
+            <a class="btn btn-outline-success w-100" href="/campgrounds/<%= campground._id %>">View Details</a>
+          </div>
+        </div>
       </div>
-    </div>
+    <% } %>
   </div>
 </div>
-<% }%>
+
+<style>
+  .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+</style>
