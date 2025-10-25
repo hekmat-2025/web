@@ -15,18 +15,27 @@
   <h2 class="text-center mb-4 fw-semibold">All Campgrounds</h2>
 
   <div class="row g-4">
-    <% for (let campground of campgrounds){ %>
-      <div class="col-md-4">
-        <div class="card shadow-lg border-0 rounded-4 overflow-hidden hover-card">
-          <img src="<%= campground.images[0]?.url || '/default.jpg' %>" class="card-img-top" alt="<%= campground.title %>" style="height: 220px; object-fit: cover;">
-          <div class="card-body">
-            <h5 class="card-title fw-bold"><%= campground.title %></h5>
-            <p class="card-text text-muted small mb-2"><%= campground.location %></p>
-            <p class="card-text" style="height: 60px; overflow: hidden; text-overflow: ellipsis;"><%= campground.description %></p>
-            <a class="btn btn-outline-success w-100" href="/campgrounds/<%= campground._id %>">View Details</a>
+    <% if (campgrounds && campgrounds.length > 0) { %>
+      <% campgrounds.forEach(campground => { %>
+        <div class="col-md-4">
+          <div class="card shadow-lg border-0 rounded-4 overflow-hidden hover-card">
+            <img 
+              src="<%= campground.images && campground.images.length > 0 ? campground.images[0].url : '/default.jpg' %>" 
+              class="card-img-top" 
+              alt="<%= campground.title %>" 
+              style="height: 220px; object-fit: cover;"
+            >
+            <div class="card-body">
+              <h5 class="card-title fw-bold"><%= campground.title %></h5>
+              <p class="card-text text-muted small mb-2"><%= campground.location %></p>
+              <p class="card-text" style="height: 60px; overflow: hidden; text-overflow: ellipsis;"><%= campground.description %></p>
+              <a class="btn btn-outline-success w-100" href="/campgrounds/<%= campground._id %>">View Details</a>
+            </div>
           </div>
         </div>
-      </div>
+      <% }); %>
+    <% } else { %>
+      <p class="text-center text-muted">No campgrounds found.</p>
     <% } %>
   </div>
 </div>

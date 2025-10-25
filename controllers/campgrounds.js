@@ -1,6 +1,4 @@
 const Campground = require("../models/campground");
-const path = require("path");
-
 
 
 module.exports.index = async (req, res) => {
